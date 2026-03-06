@@ -1,0 +1,26 @@
+services:
+  frontend:
+    build: ../soa-harrypotter-frontend
+    ports:
+      - "${FRONTEND_PORT}:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+    depends_on:
+      - backend
+    networks:
+      - harrypotter-net
+
+  backend:
+    build: ../soa-harrypotter-backend
+    ports:
+      - "${BACKEND_PORT}:4000"
+    environment:
+      HARRY_POTTER_API: ${HARRY_POTTER_API}
+      FRONTEND_URL: ${FRONTEND_URL}
+      PORT: ${BACKEND_PORT}
+    networks:
+      - harrypotter-net
+
+networks:
+  harrypotter-net:
+    driver: bridge
